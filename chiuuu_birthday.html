@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Birthday Chiuuu</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(135deg,#ffe2ec,#fff2f7);color:#743b55;text-align:center;min-height:100vh}
+main{max-width:520px;margin:auto;padding:28px 18px}
+.card{background:#ffffffd9;border:1px solid #ffd0df;border-radius:26px;padding:28px 20px;margin:22px auto;box-shadow:0 12px 35px #d77b9b26}
+h1{font-size:2rem;margin:10px 0}h2{color:#c24f7d}p{line-height:1.6}
+input,button{font-size:1rem;border-radius:14px;padding:13px;border:1px solid #efb2c8}
+input{width:100%;margin:12px 0;text-align:center;letter-spacing:5px}
+button{background:#e978a1;color:white;border:0;font-weight:bold;cursor:pointer;margin:6px}
+.hidden{display:none}.heart{font-size:42px}.small{font-size:.9rem;color:#9b6a7e}
+.photo{width:100%;max-height:280px;object-fit:contain;border-radius:16px;margin-top:12px}
+#letter{white-space:pre-wrap}
+</style>
+</head>
+<body>
+<main>
+<section id="gate" class="card">
+<div class="heart">🎀 💗 🎀</div>
+<h1>For Chiuuu</h1>
+<p>A little birthday surprise is waiting for you…</p>
+<p>Enter the secret password</p>
+<input id="pass" type="password" inputmode="numeric" placeholder="••••" maxlength="4">
+<button onclick="unlock()">Open Surprise 💌</button>
+<p id="error" class="small"></p>
+</section>
+<section id="birthday" class="hidden">
+<div class="card">
+<div class="heart">🎂✨🎈</div>
+<h1>Happy Birthday, Chiuuu!</h1>
+<p>Today is all about you. Wishing you lots of happiness, smiles and beautiful memories. ❤️</p>
+<button onclick="showLetter()">Open your letter 💌</button>
+<div id="letterBox" class="hidden"><h2>A little message for you</h2><p id="letter">Dear Chiuuu,
+
+You are a very special friend. May your day be filled with happiness, laughter and lovely surprises. Keep smiling and keep shining. Thank you for being you. ❤️
+
+Happy Birthday once again!
+
+— From your friend</p></div>
+</div>
+<div class="card">
+<h2>Birthday memories 📸</h2>
+<p class="small">Choose photos from your phone to show them here.</p>
+<input type="file" id="photos" accept="image/*" multiple style="letter-spacing:normal">
+<div id="gallery"></div>
+</div>
+<div class="card">
+<h2>Make a wish! 🌷</h2>
+<p>May all your lovely wishes come true.</p>
+<button onclick="celebrate()">Make a wish ✨</button>
+<p id="wish"></p>
+</div>
+</section>
+</main>
+<script>
+function unlock(){if(document.getElementById('pass').value==='0311'){document.getElementById('gate').classList.add('hidden');document.getElementById('birthday').classList.remove('hidden')}else{document.getElementById('error').textContent='Password sahi nahi hai. Try again 💗'}}
+function showLetter(){document.getElementById('letterBox').classList.toggle('hidden')}
+document.getElementById('photos').addEventListener('change',e=>{const g=document.getElementById('gallery');g.innerHTML='';[...e.target.files].slice(0,8).forEach(f=>{const u=URL.createObjectURL(f);const im=document.createElement('img');im.src=u;im.className='photo';g.appendChild(im)})});
+function celebrate(){document.getElementById('wish').textContent='🎉💖 Happy Birthday, Chiuuu! Your special day deserves all the joy in the world! 💖🎉'}
+</script>
+</body>
+</html>
